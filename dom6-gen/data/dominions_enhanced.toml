@@ -25,12 +25,6 @@ aquatic = false
 underground = false
 
 [[nations]]
-name = "Albion"
-era = "early"
-aquatic = false
-underground = false
-
-[[nations]]
 name = "Zion"
 era = "early"
 aquatic = false
