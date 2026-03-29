@@ -1,12 +1,18 @@
 use wasm_bindgen::prelude::*;
 
-use dom6_gen::data::{load_base_nations, parse_mod_content};
+use dom6_gen::data::{load_base_nations, load_dominions_enhanced, parse_mod_content};
 use dom6_gen::generator::Generator;
 use dom6_gen::model::{Era, GeneratorConfig};
 
 #[wasm_bindgen]
 pub fn get_base_nations() -> String {
     let nations = load_base_nations();
+    serde_json::to_string(&nations).unwrap()
+}
+
+#[wasm_bindgen]
+pub fn get_dominions_enhanced() -> String {
+    let nations = load_dominions_enhanced();
     serde_json::to_string(&nations).unwrap()
 }
 

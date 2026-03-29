@@ -1,7 +1,8 @@
-import init, { get_base_nations, parse_mod_file, generate } from './dom6_gen_wasm.js';
+import init, { get_base_nations, get_dominions_enhanced, parse_mod_file, generate } from './dom6_gen_wasm.js';
 
 // ── State ──────────────────────────────────────────────
 let allNations = [];
+let deNations = [];   // cached Dominions Enhanced nations
 let modNations = [];  // array of { name: string, nations: array }
 let players = [];
 let bans = new Set();
@@ -10,8 +11,21 @@ let bans = new Set();
 async function start() {
     await init();
     allNations = JSON.parse(get_base_nations());
+    deNations = JSON.parse(get_dominions_enhanced());
+    document.getElementById('mod-de-count').textContent = `(${deNations.length} nations)`;
     renderNations();
     updateValidation();
+}
+
+// ── Built-in Mods ──────────────────────────────────────
+document.getElementById('mod-de').addEventListener('change', (e) => {
+    renderNations();
+    updateValidation();
+});
+
+function getBuiltinModNations() {
+    const deEnabled = document.getElementById('mod-de').checked;
+    return deEnabled ? deNations : [];
 }
 
 // ── Era Selection ──────────────────────────────────────
@@ -75,7 +89,7 @@ document.getElementById('player-chips').addEventListener('click', (e) => {
 // ── Nations ────────────────────────────────────────────
 function getVisibleNations() {
     const eras = getSelectedEras();
-    const combined = [...allNations, ...modNations.flatMap(m => m.nations)];
+    const combined = [...allNations, ...getBuiltinModNations(), ...modNations.flatMap(m => m.nations)];
     return combined.filter(n => eras.includes(n.era));
 }
 
@@ -222,7 +236,10 @@ document.getElementById('generate-btn').addEventListener('click', () => {
         players: players,
         eras: eras,
         bans: banNames,
-        mod_nations: modNations.map(m => JSON.stringify(m.nations)),
+        mod_nations: [
+            ...getBuiltinModNations().length ? [JSON.stringify(getBuiltinModNations())] : [],
+            ...modNations.map(m => JSON.stringify(m.nations)),
+        ],
         max_aquatic: maxAq ? parseInt(maxAq) : null,
         max_underground: maxUg ? parseInt(maxUg) : null,
         max_special: maxSp ? parseInt(maxSp) : null,

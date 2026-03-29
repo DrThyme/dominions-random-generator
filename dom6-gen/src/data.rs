@@ -2,10 +2,17 @@ use crate::model::{ModFile, Nation};
 use std::path::Path;
 
 const BASE_NATIONS_TOML: &str = include_str!("../data/base_nations.toml");
+const DOMINIONS_ENHANCED_TOML: &str = include_str!("../data/dominions_enhanced.toml");
 
 pub fn load_base_nations() -> Vec<Nation> {
     let mod_file: ModFile =
         toml::from_str(BASE_NATIONS_TOML).expect("embedded base nations TOML should be valid");
+    mod_file.nations
+}
+
+pub fn load_dominions_enhanced() -> Vec<Nation> {
+    let mod_file: ModFile =
+        toml::from_str(DOMINIONS_ENHANCED_TOML).expect("embedded DE nations TOML should be valid");
     mod_file.nations
 }
 
