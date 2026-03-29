@@ -97,12 +97,6 @@ aquatic = false
 underground = false
 
 [[nations]]
-name = "Nihuala"
-era = "late"
-aquatic = false
-underground = false
-
-[[nations]]
 name = "Venedia"
 era = "late"
 aquatic = false
