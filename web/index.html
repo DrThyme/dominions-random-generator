@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom6 Random Nation Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Dom6 Random Nation Generator</h1>
+
+        <!-- Era Selection -->
+        <section class="section">
+            <label class="section-label">Era</label>
+            <div class="era-buttons" id="era-buttons">
+                <button class="era-btn active" data-era="early">Early</button>
+                <button class="era-btn active" data-era="middle">Middle</button>
+                <button class="era-btn active" data-era="late">Late</button>
+            </div>
+        </section>
+
+        <!-- Players -->
+        <section class="section">
+            <label class="section-label">Players</label>
+            <div class="player-chips" id="player-chips"></div>
+            <div class="player-input-row">
+                <input type="text" id="player-input" placeholder="Add player name..." />
+                <button id="add-player-btn">Add</button>
+            </div>
+        </section>
+
+        <!-- Nation Grid -->
+        <section class="section">
+            <label class="section-label">Nations <span class="hint">(click to ban)</span></label>
+            <div class="nation-grid" id="nation-grid"></div>
+            <div class="nation-summary" id="nation-summary"></div>
+        </section>
+
+        <!-- Advanced Options -->
+        <section class="section">
+            <div class="collapsible-header" id="advanced-toggle">
+                <span>Advanced Options</span>
+                <span class="arrow" id="advanced-arrow">&#9654;</span>
+            </div>
+            <div class="collapsible-body hidden" id="advanced-body">
+                <div class="constraint-row">
+                    <div class="constraint-field">
+                        <label>Max Aquatic / Player</label>
+                        <input type="number" id="max-aquatic" min="0" placeholder="No limit" />
+                    </div>
+                    <div class="constraint-field">
+                        <label>Max Underground / Player</label>
+                        <input type="number" id="max-underground" min="0" placeholder="No limit" />
+                    </div>
+                    <div class="constraint-field">
+                        <label>Max Special / Player</label>
+                        <input type="number" id="max-special" min="0" placeholder="No limit" />
+                    </div>
+                </div>
+                <div class="mod-upload">
+                    <label>Load Mod File</label>
+                    <input type="file" id="mod-file-input" accept=".toml" />
+                    <div id="loaded-mods"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Generate -->
+        <section class="section generate-section">
+            <button id="generate-btn" disabled>Generate!</button>
+            <span class="validation-msg" id="validation-msg"></span>
+        </section>
+
+        <!-- Results -->
+        <section class="section hidden" id="results-section">
+            <div class="results-header">
+                <h2>Results</h2>
+                <button id="copy-discord-btn">&#128203; Copy for Discord</button>
+            </div>
+            <div class="results-grid" id="results-grid"></div>
+        </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
