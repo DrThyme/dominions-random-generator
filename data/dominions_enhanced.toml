@@ -1,0 +1,145 @@
+name = "Dominions Enhanced"
+
+[[nations]]
+name = "Chaco"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ongtupqa"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ongtupqa"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Sitecah"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Albion"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Zion"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Bhod"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Shamballa"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Fennoscandia"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Rotterland"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Tartary"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Great Arrada"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Alchera"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Sawaiiki"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Iram"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Nihuala"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Nihuala"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Nihuala"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Venedia"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Gondwana"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ryugo-jo"
+era = "middle"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Houssa"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Dirgen"
+era = "middle"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Bantay Tubig"
+era = "early"
+aquatic = true
+underground = false

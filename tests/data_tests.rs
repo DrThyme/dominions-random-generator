@@ -1,5 +1,6 @@
-use dom6_gen::data::load_base_nations;
+use dom6_gen::data::{load_base_nations, load_mod_file};
 use dom6_gen::model::Era;
+use std::path::Path;
 
 #[test]
 fn test_base_nations_load() {
@@ -40,4 +41,11 @@ fn test_no_duplicate_nations() {
         let key = (nation.name.clone(), nation.era);
         assert!(seen.insert(key.clone()), "Duplicate nation: {} ({:?})", nation.name, nation.era);
     }
+}
+
+#[test]
+fn test_dominions_enhanced_loads() {
+    let mod_file = load_mod_file(Path::new("data/dominions_enhanced.toml")).unwrap();
+    assert_eq!(mod_file.name, "Dominions Enhanced");
+    assert!(!mod_file.nations.is_empty());
 }
