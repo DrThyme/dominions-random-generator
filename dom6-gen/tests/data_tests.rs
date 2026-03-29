@@ -1,4 +1,4 @@
-use dom6_gen::data::{load_base_nations, load_mod_file};
+use dom6_gen::data::{load_base_nations, load_mod_file, parse_mod_content};
 use dom6_gen::model::Era;
 use std::path::Path;
 
@@ -48,4 +48,28 @@ fn test_dominions_enhanced_loads() {
     let mod_file = load_mod_file(Path::new("data/dominions_enhanced.toml")).unwrap();
     assert_eq!(mod_file.name, "Dominions Enhanced");
     assert!(!mod_file.nations.is_empty());
+}
+
+#[test]
+fn test_parse_mod_content() {
+    let toml = r#"
+name = "Test Mod"
+
+[[nations]]
+name = "TestNation"
+era = "early"
+aquatic = true
+underground = false
+"#;
+    let mod_file = parse_mod_content(toml).unwrap();
+    assert_eq!(mod_file.name, "Test Mod");
+    assert_eq!(mod_file.nations.len(), 1);
+    assert_eq!(mod_file.nations[0].name, "TestNation");
+    assert!(mod_file.nations[0].aquatic);
+}
+
+#[test]
+fn test_parse_mod_content_invalid() {
+    let result = parse_mod_content("this is not valid toml [[[");
+    assert!(result.is_err());
 }

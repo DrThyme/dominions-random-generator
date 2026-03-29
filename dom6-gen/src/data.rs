@@ -9,6 +9,12 @@ pub fn load_base_nations() -> Vec<Nation> {
     mod_file.nations
 }
 
+pub fn parse_mod_content(content: &str) -> Result<ModFile, String> {
+    let mod_file: ModFile = toml::from_str(content)
+        .map_err(|e| format!("Failed to parse mod content: {}", e))?;
+    Ok(mod_file)
+}
+
 pub fn load_mod_file(path: &Path) -> Result<ModFile, String> {
     let content = std::fs::read_to_string(path)
         .map_err(|e| format!("Failed to read mod file '{}': {}", path.display(), e))?;
