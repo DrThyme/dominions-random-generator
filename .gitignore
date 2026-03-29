@@ -1,2 +1,6 @@
 /target
+/dom6-gen/target
+/dom6-gen-wasm/target
 /dom6-gen-wasm/pkg
+/dist
+.superpowers/
