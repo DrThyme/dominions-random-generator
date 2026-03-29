@@ -604,6 +604,18 @@ aquatic = false
 underground = false
 
 [[nations]]
+name = "Pyrene"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Zemaitia"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
 name = "R'lyeh"
 era = "late"
 aquatic = true
