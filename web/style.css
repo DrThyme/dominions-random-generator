@@ -276,6 +276,22 @@ h2 {
     margin-bottom: 4px;
 }
 
+.tooltip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #444;
+    color: #ccc;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: help;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
 .constraint-field input {
     width: 100%;
     padding: 6px 10px;
