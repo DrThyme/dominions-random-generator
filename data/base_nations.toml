@@ -1,0 +1,610 @@
+name = "Dominions 6 Base"
+
+# Early Age nations (35 total)
+[[nations]]
+name = "Arcoscephale"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Mekone"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pangaea"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ermor"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Sauromatia"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Fomoria"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Tir Na N'og"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Marverni"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ulm"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pyrene"
+era = "early"
+aquatic = false
+underground = true
+
+[[nations]]
+name = "Agartha"
+era = "early"
+aquatic = false
+underground = true
+
+[[nations]]
+name = "Abysia"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Hinnom"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ubar"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ur"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Kailasa"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Lanka"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "T'ien Chi"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Yomi"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Caelum"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Mictlan"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Xibalba"
+era = "early"
+aquatic = false
+underground = true
+
+[[nations]]
+name = "C'tis"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Machaka"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Berytos"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Vanheim"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Helheim"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Rus"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Niefelheim"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Muspelheim"
+era = "early"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pelagia"
+era = "early"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Oceania"
+era = "early"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Therodos"
+era = "early"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Atlantis"
+era = "early"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "R'lyeh"
+era = "early"
+aquatic = true
+underground = false
+
+# Middle Age nations (37 total)
+[[nations]]
+name = "Arcoscephale"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Phlegra"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pangaea"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Asphodel"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ermor"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Sceleria"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pythium"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Man"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Eriu"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Agartha"
+era = "middle"
+aquatic = false
+underground = true
+
+[[nations]]
+name = "Ulm"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Marignon"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pyrene"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Abysia"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ashdod"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Na'Ba"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Uruk"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ind"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Bandar Log"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "T'ien Chi"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Shinuyama"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Caelum"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Nazca"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Mictlan"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Xibalba"
+era = "middle"
+aquatic = false
+underground = true
+
+[[nations]]
+name = "C'tis"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Machaka"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Phaeacia"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Vanheim"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Vanarus"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Jotunheim"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Nidavangr"
+era = "middle"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ys"
+era = "middle"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Pelagia"
+era = "middle"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Oceania"
+era = "middle"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "Atlantis"
+era = "middle"
+aquatic = true
+underground = false
+
+[[nations]]
+name = "R'lyeh"
+era = "middle"
+aquatic = true
+underground = false
+
+# Late Age nations (29 total)
+[[nations]]
+name = "Arcoscephale"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Phlegra"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pangaea"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Pythium"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Lemuria"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Man"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ulm"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Agartha"
+era = "late"
+aquatic = false
+underground = true
+
+[[nations]]
+name = "Marignon"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Abysia"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Ragha"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Caelum"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Gath"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Patala"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "T'ien Chi"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Jomon"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Mictlan"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Xibalba"
+era = "late"
+aquatic = false
+underground = true
+
+[[nations]]
+name = "C'tis"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Midgard"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Bogarus"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Utgard"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Vaettiheim"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Feminie"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Piconye"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Andramania"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Erytheia"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "Atlantis"
+era = "late"
+aquatic = false
+underground = false
+
+[[nations]]
+name = "R'lyeh"
+era = "late"
+aquatic = true
+underground = false
