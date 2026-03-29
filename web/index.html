@@ -73,6 +73,22 @@
                 <div class="mod-upload">
                     <label>Load Mod File</label>
                     <input type="file" id="mod-file-input" accept=".toml" />
+                    <details class="mod-help">
+                        <summary>How should the .toml file look?</summary>
+<pre><code>name = "My Custom Mod"
+
+[[nations]]
+name = "SomeNation"
+era = "early"    # early, middle, or late
+aquatic = false
+underground = false
+
+[[nations]]
+name = "AnotherNation"
+era = "late"
+aquatic = true
+underground = false</code></pre>
+                    </details>
                     <div id="loaded-mods"></div>
                 </div>
             </div>

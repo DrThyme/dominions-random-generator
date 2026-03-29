@@ -326,6 +326,34 @@ h2 {
     color: #ff6b6b;
 }
 
+.mod-help {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #888;
+}
+
+.mod-help summary {
+    cursor: pointer;
+    color: #6ab4ff;
+    font-size: 12px;
+}
+
+.mod-help summary:hover {
+    color: #8ac4ff;
+}
+
+.mod-help pre {
+    margin-top: 8px;
+    padding: 12px;
+    background: #16162a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #ccc;
+}
+
 /* Generate */
 .generate-section {
     display: flex;
