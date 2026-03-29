@@ -101,13 +101,35 @@ impl Generator {
 
     /// Validates config and generates random assignments.
     pub fn generate(&self) -> Result<Vec<Assignment>, String> {
-        let mut pool = self.validate()?;
+        let pool = self.validate()?;
         let num_players = self.config.players.len();
         let per_player = pool.len() / num_players;
-
         let mut rng = thread_rng();
-        pool.shuffle(&mut rng);
 
+        // Retry with fresh shuffles since the greedy algorithm can get stuck
+        // on certain orderings even when constraints are satisfiable.
+        for _ in 0..100 {
+            let mut deck = pool.clone();
+            deck.shuffle(&mut rng);
+
+            if let Some(result) = self.try_deal(&deck, num_players, per_player) {
+                return Ok(result);
+            }
+        }
+
+        Err(
+            "Could not satisfy constraints during assignment. \
+             Try loosening restrictions or banning fewer nations."
+                .into(),
+        )
+    }
+
+    fn try_deal(
+        &self,
+        deck: &[Nation],
+        num_players: usize,
+        per_player: usize,
+    ) -> Option<Vec<Assignment>> {
         let mut assignments: Vec<Assignment> = self
             .config
             .players
@@ -118,13 +140,11 @@ impl Generator {
             })
             .collect();
 
-        // Deal nations, respecting constraints via swapping
-        let mut deck: Vec<Nation> = pool;
+        let mut deck = deck.to_vec();
         let mut deck_idx = 0;
 
         for _slot in 0..per_player {
             for player_idx in 0..num_players {
-                // Find a valid nation from deck_idx onward
                 let mut found = false;
                 for swap_idx in deck_idx..deck.len() {
                     if self.nation_fits(&assignments[player_idx], &deck[swap_idx]) {
@@ -135,11 +155,7 @@ impl Generator {
                 }
 
                 if !found {
-                    return Err(
-                        "Could not satisfy constraints during assignment. \
-                         Try loosening restrictions or banning fewer nations."
-                            .into(),
-                    );
+                    return None;
                 }
 
                 assignments[player_idx].nations.push(deck[deck_idx].clone());
@@ -147,7 +163,7 @@ impl Generator {
             }
         }
 
-        Ok(assignments)
+        Some(assignments)
     }
 
     /// Checks if adding a nation to a player's assignment would violate constraints.
