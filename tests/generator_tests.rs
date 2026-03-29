@@ -128,3 +128,109 @@ fn test_empty_pool_fails() {
     let gen = Generator::new(nations, config);
     assert!(gen.validate().is_err());
 }
+
+#[test]
+fn test_generate_assigns_all_nations() {
+    let nations = make_nations(6);
+    let config = GeneratorConfig {
+        players: vec!["Alice".into(), "Bob".into()],
+        eras: vec![Era::Early],
+        bans: vec![],
+        max_aquatic: None,
+        max_underground: None,
+        max_special: None,
+    };
+    let gen = Generator::new(nations, config);
+    let assignments = gen.generate().unwrap();
+
+    assert_eq!(assignments.len(), 2);
+    assert_eq!(assignments[0].nations.len(), 3);
+    assert_eq!(assignments[1].nations.len(), 3);
+
+    let all_assigned: Vec<&str> = assignments
+        .iter()
+        .flat_map(|a| a.nations.iter().map(|n| n.name.as_str()))
+        .collect();
+    assert_eq!(all_assigned.len(), 6);
+}
+
+#[test]
+fn test_generate_respects_max_aquatic() {
+    let mut nations = make_nations(4);
+    nations.push(make_aquatic("Aqua1"));
+    nations.push(make_aquatic("Aqua2"));
+    let config = GeneratorConfig {
+        players: vec!["Alice".into(), "Bob".into()],
+        eras: vec![Era::Early],
+        bans: vec![],
+        max_aquatic: Some(1),
+        max_underground: None,
+        max_special: None,
+    };
+    let gen = Generator::new(nations, config);
+    let assignments = gen.generate().unwrap();
+
+    for assignment in &assignments {
+        let aquatic_count = assignment.nations.iter().filter(|n| n.aquatic).count();
+        assert!(
+            aquatic_count <= 1,
+            "Player {} got {} aquatic nations, expected <= 1",
+            assignment.player,
+            aquatic_count,
+        );
+    }
+}
+
+#[test]
+fn test_generate_respects_max_underground() {
+    let mut nations = make_nations(4);
+    nations.push(make_underground("Cave1"));
+    nations.push(make_underground("Cave2"));
+    let config = GeneratorConfig {
+        players: vec!["Alice".into(), "Bob".into()],
+        eras: vec![Era::Early],
+        bans: vec![],
+        max_aquatic: None,
+        max_underground: Some(1),
+        max_special: None,
+    };
+    let gen = Generator::new(nations, config);
+    let assignments = gen.generate().unwrap();
+
+    for assignment in &assignments {
+        let ug_count = assignment.nations.iter().filter(|n| n.underground).count();
+        assert!(
+            ug_count <= 1,
+            "Player {} got {} underground nations, expected <= 1",
+            assignment.player,
+            ug_count,
+        );
+    }
+}
+
+#[test]
+fn test_generate_respects_max_special() {
+    let mut nations = make_nations(4);
+    nations.push(make_aquatic("Aqua1"));
+    nations.push(make_underground("Cave1"));
+    let config = GeneratorConfig {
+        players: vec!["Alice".into(), "Bob".into()],
+        eras: vec![Era::Early],
+        bans: vec![],
+        max_aquatic: None,
+        max_underground: None,
+        max_special: Some(1),
+    };
+    let gen = Generator::new(nations, config);
+    let assignments = gen.generate().unwrap();
+
+    for assignment in &assignments {
+        let special_count = assignment.nations.iter().filter(|n| n.is_special()).count();
+        assert!(
+            special_count <= 1,
+            "Player {} got {} special nations, expected <= 1",
+            assignment.player,
+            special_count,
+        );
+    }
+}

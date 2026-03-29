@@ -1,4 +1,6 @@
-use crate::model::{GeneratorConfig, Nation};
+use crate::model::{Assignment, GeneratorConfig, Nation};
+use rand::seq::SliceRandom;
+use rand::thread_rng;
 
 pub struct Generator {
     all_nations: Vec<Nation>,
@@ -95,5 +97,88 @@ impl Generator {
         }
 
         Ok(pool)
+    }
+
+    /// Validates config and generates random assignments.
+    pub fn generate(&self) -> Result<Vec<Assignment>, String> {
+        let mut pool = self.validate()?;
+        let num_players = self.config.players.len();
+        let per_player = pool.len() / num_players;
+
+        let mut rng = thread_rng();
+        pool.shuffle(&mut rng);
+
+        let mut assignments: Vec<Assignment> = self
+            .config
+            .players
+            .iter()
+            .map(|p| Assignment {
+                player: p.clone(),
+                nations: Vec::with_capacity(per_player),
+            })
+            .collect();
+
+        // Deal nations, respecting constraints via swapping
+        let mut deck: Vec<Nation> = pool;
+        let mut deck_idx = 0;
+
+        for _slot in 0..per_player {
+            for player_idx in 0..num_players {
+                // Find a valid nation from deck_idx onward
+                let mut found = false;
+                for swap_idx in deck_idx..deck.len() {
+                    if self.nation_fits(&assignments[player_idx], &deck[swap_idx]) {
+                        deck.swap(deck_idx, swap_idx);
+                        found = true;
+                        break;
+                    }
+                }
+
+                if !found {
+                    return Err(
+                        "Could not satisfy constraints during assignment. \
+                         Try loosening restrictions or banning fewer nations."
+                            .into(),
+                    );
+                }
+
+                assignments[player_idx].nations.push(deck[deck_idx].clone());
+                deck_idx += 1;
+            }
+        }
+
+        Ok(assignments)
+    }
+
+    /// Checks if adding a nation to a player's assignment would violate constraints.
+    fn nation_fits(&self, assignment: &Assignment, nation: &Nation) -> bool {
+        if let Some(max_aq) = self.config.max_aquatic {
+            if nation.aquatic {
+                let current = assignment.nations.iter().filter(|n| n.aquatic).count() as u32;
+                if current >= max_aq {
+                    return false;
+                }
+            }
+        }
+
+        if let Some(max_ug) = self.config.max_underground {
+            if nation.underground {
+                let current = assignment.nations.iter().filter(|n| n.underground).count() as u32;
+                if current >= max_ug {
+                    return false;
+                }
+            }
+        }
+
+        if let Some(max_sp) = self.config.max_special {
+            if nation.is_special() {
+                let current = assignment.nations.iter().filter(|n| n.is_special()).count() as u32;
+                if current >= max_sp {
+                    return false;
+                }
+            }
+        }
+
+        true
     }
 }
